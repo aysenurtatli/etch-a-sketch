@@ -1,6 +1,8 @@
 const container = document.querySelector('.container');
 const clearBtn = document.getElementById('clearBtn');
 const resizeBtn = document.getElementById('resizeBtn');
+const rainbowBtn = document.getElementById('rainbowBtn');
+const blackBtn = document.getElementById('blackBtn');
 
 function createGrid(size){
     container.innerHTML = '';
@@ -36,8 +38,29 @@ function clearGrid(){
     });
 }
 
+function rainbowMode(){
+    const squares = document.querySelectorAll('.square');
+    squares.forEach(square => {
+        square.addEventListener('mouseover', () => {
+            const randomColor = `hsl(${Math.random() * 360}, 100%, 50%)`;
+            square.style.backgroundColor = randomColor;
+        });
+    });
+}
+
+function blackMode(){
+    const squares = document.querySelectorAll('.square');
+    squares.forEach(square => {
+        square.addEventListener('mouseover', () => {
+            square.style.backgroundColor = 'black';
+        })
+    })
+}
+
 clearBtn.addEventListener('click', clearGrid);
 resizeBtn.addEventListener('click', resizeGrid);
+rainbowBtn.addEventListener('click', rainbowMode);
+blackBtn.addEventListener('click', blackMode);
 
 
 createGrid(16);
